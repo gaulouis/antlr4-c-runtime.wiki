@@ -48,10 +48,12 @@ main (int argc, char *argv[])
 }
 ```
 
+
 Dynamic example
 ```C
 #include <antlr/runtime.h>
 
+// export ANTLR_MODULE_PATH="$LD_LIBRARY_PATH:/home/user/local/lib/antlr/module"
 int
 main (int argc, char *argv[])
 {
