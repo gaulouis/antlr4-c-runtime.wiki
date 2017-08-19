@@ -1,7 +1,7 @@
 Welcome to the antlr4-c-runtime wiki!
 
 
-Simple C example
+Simple C example static
 ```C
 #include <antlr/runtime.h>
 #include "sql-antlr.h" // SqlLexer, SqlParser, SqlContextStatement, SqlListener
@@ -43,6 +43,31 @@ main (int argc, char *argv[])
     g_object_unref(stat_context);
     g_object_unref(walker);
     g_object_unref(listener);
+
+    return 0;
+}
+```
+
+Dynamic example
+```C
+#include <antlr/runtime.h>
+
+int
+main (int argc, char *argv[])
+{
+    AntlrError *error = NULL;
+    SqlParser *parser;
+    
+    // load document
+    const gchar *filename = "/home/user/Documents/scripts/query.sql";
+    parser = antlr_parser_factory("sql");// on linux libsql.so; on Windows sql.dll; use ANTLR_MODULE_PATH
+    if (!antlr_parser_load_file(parser, filename)) {
+        antlr_object_unref(error);
+        return 1;
+    }
+
+    // Free memory
+    g_object_unref(parser);
 
     return 0;
 }
