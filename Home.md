@@ -23,19 +23,20 @@ main (int argc, char *argv[])
         return 1;
     }
 
+    // Attach our listener and walk it
+    listener = sql_listener_new();
+    antlr_parser_set_handler_listener(parser, listener);
+    //antlr_parser_set_handler_error(parser, ...);
+    //antlr_parser_set_build_tree(parser, ...);
+
     // Specify our entry point
     stat_context = sql_parser_parse_statement(parser, &error);
     if (!stat_context) {
         printf("Error: %s\n", error->message);
         antlr_clear_error(&error);
+        antlr_object_unref(parser);
+        return 2;
     }
-
-    // Walk it and attach our listener
-    walker = antlr_parse_tree_walker_new();
-    listener = sql_listener_new();
-    antlr_parse_tree_walker_walk(walker,
-                                 ANTLR_PARSE_TREE_LISTENER(listener),
-                                 ANTLR_PARSER_RULE_CONTEXT(stat_context));
 
     // Free memory
     g_object_unref(parser);
