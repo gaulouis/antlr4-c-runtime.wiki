@@ -47,30 +47,3 @@ main (int argc, char *argv[])
     return 0;
 }
 ```
-
-
-Dynamic example
-```C
-#include <antlr/runtime.h>
-
-// export ANTLR_MODULE_PATH="$LD_LIBRARY_PATH:/home/user/local/lib/antlr/module"
-int
-main (int argc, char *argv[])
-{
-    AntlrError *error = NULL;
-    SqlParser *parser;
-    
-    // load document
-    const gchar *filename = "/home/user/Documents/scripts/query.sql";
-    parser = antlr_parser_factory("sql");// on linux libsql.so; on Windows sql.dll; use ANTLR_MODULE_PATH
-    if (!antlr_parser_load_file(parser, filename)) {
-        antlr_object_unref(error);
-        return 1;
-    }
-
-    // Free memory
-    g_object_unref(parser);
-
-    return 0;
-}
-```
